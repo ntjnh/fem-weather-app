@@ -4,6 +4,7 @@ import './App.css'
 import Header from './components/Header'
 import Search from './components/Search'
 import Weather from './components/Weather'
+import ErrorMessage from './components/ErrorMessage'
 
 function App() {
     const [weather, setWeatherData] = useState({})
@@ -28,7 +29,7 @@ function App() {
         getData()
     }, [])
 
-    if (Object.entries(weather).length) console.log(weather)
+    // if (Object.entries(weather).length) console.log(weather)
 
     return (
         <div className="bg-neutral-900 text-white">
@@ -40,9 +41,9 @@ function App() {
 
                     <Search />
 
-                    {weather ? 
+                    {Object.entries(weather).length ? 
                         <Weather data={weather} /> : 
-                        <Error reason="api" />
+                        <ErrorMessage reason="api" />
                     }
 
                 </div>

@@ -1,4 +1,4 @@
-export default function Error({ reason }) {
+export default function ErrorMessage(reason) {
     if (reason == 'no results') {
         return (
             <div className="hidden">
